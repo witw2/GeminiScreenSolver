@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="popupTitle"></title>
+    <style>
+        :root {
+            --bg-light: #f8f9fa; --text-light: #202124; --secondary-text-light: #5f6368; --border-light: #dadce0; --accent-light: #1a73e8;
+            --bg-dark: #202124; --text-dark: #e8eaed; --secondary-text-dark: #969ba1; --border-dark: #3c4043; --accent-dark: #8ab4f8;
+        }
+        body {
+            --bg-color: var(--bg-light); --text-color: var(--text-light); --secondary-text: var(--secondary-text-light);
+            --border-color: var(--border-light); --accent-color: var(--accent-light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            width: 280px; padding: 16px; margin: 0; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.2s;
+        }
+        body.theme-dark {
+            --bg-color: var(--bg-dark); --text-color: var(--text-dark); --secondary-text: var(--secondary-text-dark);
+            --border-color: var(--border-dark); --accent-color: var(--accent-dark);
+        }
+        fieldset { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin: 0; }
+        legend { font-weight: 600; padding: 0 8px; font-size: 14px; color: var(--secondary-text); }
+        .radio-group div { margin-bottom: 8px; display: flex; align-items: center; }
+        .radio-group label { font-weight: 500; margin-left: 8px; font-size: 14px; }
+        input[type="radio"] { accent-color: var(--accent-color); }
+        #custom-prompt-container-popup { display: none; margin-top: 10px; }
+        #custom-prompt-container-popup label { font-size: 13px; font-weight: 600; color: var(--secondary-text); margin-bottom: 4px; display: block; }
+        #custom-prompt-container-popup textarea {
+            width: 100%; height: 80px; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 4px;
+            font-family: sans-serif; font-size: 12px; padding: 8px; background-color: var(--bg-color); color: var(--text-color); resize: vertical;
+        }
+        .settings-link { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 12px; cursor: pointer; color: var(--accent-color); text-decoration: none; font-size: 13px; font-weight: 500;}
+        .settings-link:hover { text-decoration: underline; }
+        .settings-link svg { fill: currentColor; }
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend data-i18n="responseMode"></legend>
+        <div class="radio-group">
+            <div><input type="radio" id="mode-advanced" name="mode" value="advanced"><label for="mode-advanced" data-i18n="modeAdvanced"></label></div>
+            <div><input type="radio" id="mode-simple" name="mode" value="simple"><label for="mode-simple" data-i18n="modeSimple"></label></div>
+            <div><input type="radio" id="mode-direct" name="mode" value="direct"><label for="mode-direct" data-i18n="modeDirect"></label></div>
+            <div><input type="radio" id="mode-custom" name="mode" value="custom"><label for="mode-custom" data-i18n="modeCustom"></label></div>
+        </div>
+    </fieldset>
+
+    <div id="custom-prompt-container-popup">
+      <label for="custom-prompt-text-popup" data-i18n="customPromptLabel"></label>
+      <textarea id="custom-prompt-text-popup" data-i18n-placeholder="customPromptPlaceholder"></textarea>
+    </div>
+
+    <a id="settings-link" class="settings-link">
+        <span data-i18n="openFullSettings"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.69-1.62-0.92L14.4,2.23C14.38,2,14.17,1.84,13.92,1.84 h-3.84c-0.25,0-0.46,0.16-0.49,0.39l-0.34,2.55c-0.58,0.23-1.12,0.54-1.62,0.92L5.24,4.91C5.02,4.84,4.77,4.9,4.65,5.12l-1.92,3.32 C2.61,8.62,2.66,8.89,2.84,9.03l2.03,1.58C4.82,11.36,4.8,11.68,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.69,1.62,0.92 l0.34,2.55c0.02,0.23,0.23,0.39,0.49,0.39h3.84c0.25,0,0.46-0.16,0.49-0.39l0.34-2.55c0.58-0.23,1.12-0.54,1.62-0.92l2.39,0.96 c0.22,0.08,0.47,0.01,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+    </a>
+    <script src="popup.js"></script>
+</body>
+</html>

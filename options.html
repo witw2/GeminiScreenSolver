@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="optionsTitle"></title>
+  <style>
+    :root {
+        --bg-light: #f8f9fa; --text-light: #202124; --secondary-text-light: #5f6368; --border-light: #dadce0; --accent-light: #1a73e8; --input-bg-light: #fff;
+        --bg-dark: #202124; --text-dark: #e8eaed; --secondary-text-dark: #969ba1; --border-dark: #3c4043; --accent-dark: #8ab4f8; --input-bg-dark: #2d2d2d;
+    }
+    body {
+        --bg-color: var(--bg-light); --text-color: var(--text-light); --secondary-text: var(--secondary-text-light); --border-color: var(--border-light); --accent-color: var(--accent-light); --input-bg: var(--input-bg-light);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        padding: 20px 40px; max-width: 700px; margin: 20px auto; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.2s, color 0.2s;
+    }
+    body.theme-dark {
+        --bg-color: var(--bg-dark); --text-color: var(--text-dark); --secondary-text: var(--secondary-text-dark); --border-color: var(--border-dark); --accent-color: var(--accent-dark); --input-bg: var(--input-bg-dark);
+    }
+    h1 { font-size: 28px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; font-weight: 500; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+    input[type="password"], textarea, select { width: 100%; padding: 12px; margin-bottom: 20px; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background-color: var(--input-bg); color: var(--text-color); }
+    textarea { height: 120px; resize: vertical; }
+    button { padding: 12px 24px; border: none; background-color: var(--accent-color); color: white; cursor: pointer; border-radius: 8px; font-size: 16px; font-weight: 600; }
+    body.theme-dark button { color: #202124; }
+    fieldset { border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-top: 30px; }
+    legend { font-weight: 600; padding: 0 10px; font-size: 18px; color: var(--secondary-text); }
+    .radio-group div { margin-bottom: 8px; display: flex; align-items: center;}
+    .radio-group label { font-weight: normal; margin-left: 8px; font-size: 14px;}
+    input[type="radio"] { accent-color: var(--accent-color); }
+    #custom-prompt-container { display: none; margin-top: 20px; }
+    #status { margin-top: 20px; color: var(--accent-color); font-weight: bold; transition: opacity 0.3s; opacity: 0;}
+    #status.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1 data-i18n="optionsTitle"></h1>
+
+  <fieldset>
+      <legend data-i18n="theme"></legend>
+      <div class="radio-group">
+          <div><input type="radio" id="theme-light" name="theme" value="light"><label for="theme-light" data-i18n="themeLight"></label></div>
+          <div><input type="radio" id="theme-dark" name="theme" value="dark"><label for="theme-dark" data-i18n="themeDark"></label></div>
+          <div><input type="radio" id="theme-auto" name="theme" value="auto"><label for="theme-auto" data-i18n="themeAuto"></label></div>
+      </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="apiKeyLabel"></legend>
+    <input type="password" id="api-key" placeholder="sk-...">
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="modelSelection"></legend>
+    <select id="model-select">
+      <option value="gemini-1.5-flash-latest" data-i18n="model_1_5_flash"></option>
+      <option value="gemini-2.0-flash" data-i18n="model_2_0_flash"></option>
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="language"></legend>
+    <select id="language-select">
+        <option value="pl">Polski</option>
+        <option value="en">English</option>
+    </select>
+  </fieldset>
+  
+  <fieldset>
+    <legend data-i18n="responseMode"></legend>
+    <div class="radio-group">
+      <div><input type="radio" id="mode-advanced" name="mode" value="advanced"><label for="mode-advanced" data-i18n="modeAdvanced"></label></div>
+      <div><input type="radio" id="mode-simple" name="mode" value="simple"><label for="mode-simple" data-i18n="modeSimple"></label></div>
+      <div><input type="radio" id="mode-direct" name="mode" value="direct"><label for="mode-direct" data-i18n="modeDirect"></label></div>
+      <div><input type="radio" id="mode-custom" name="mode" value="custom"><label for="mode-custom" data-i18n="modeCustom"></label></div>
+    </div>
+     <div id="custom-prompt-container">
+        <label for="custom-prompt-text" data-i18n="customPromptLabel"></label>
+        <textarea id="custom-prompt-text" data-i18n-placeholder="customPromptPlaceholder"></textarea>
+    </div>
+  </fieldset>
+
+  <br>
+  <button id="save" data-i18n="saveSettings"></button>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
